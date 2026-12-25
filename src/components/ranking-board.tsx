@@ -110,9 +110,9 @@ export function RankingBoard({
           })}
         </SortableContext>
       </DndContext>
-      <div className="toolbar" style={{ marginTop: 18 }}>
+      <div className="toolbar ranking-save">
         <button className="button stamp" onClick={save} disabled={!ids.length}><Save size={18} /> 保存我的排序</button>
-        {isSaved && !status && <span className="success" role="status">已保存这份排序 ✓</span>}
+        {!status && ids.length > 0 && <span className={isSaved ? "success" : "muted"} role="status">{isSaved ? "已保存这份排序 ✓" : "当前排序尚未保存"}</span>}
         {status && <span className="muted" role="status">{status}</span>}
       </div>
     </div>
