@@ -1,5 +1,7 @@
 "use client";
 
+import { BallotDialog } from "@/components/ballot-dialog";
+
 import { CalendarPlus, LogOut, UserCog, UsersRound } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -101,9 +103,9 @@ export default function HomePage() {
 
       <section className="paper hero fade-up">
         <div className="hero-copy">
-          <span className="eyebrow">No shouting, just ranking</span>
-          <h1>把喜欢的，<br />排在前面。</h1>
-          <p>每个人维护一份顺序。截止之后，答案自然浮上来。</p>
+          <span className="eyebrow">聚会选票</span>
+          <h1>聚会一览</h1>
+          <p>选择活动，按喜好排序。投票截止后可查看最终排名。</p>
           <div className="toolbar">
             <button className="button stamp" onClick={openCreateDialog}><CalendarPlus size={19} /> 发起一场聚会</button>
           </div>
@@ -134,7 +136,7 @@ export default function HomePage() {
       {!activities.length && <div className="empty paper"><h2>桌上还没有选票</h2><p className="muted">发起第一场活动，把链接发给朋友。</p></div>}
 
       {showCreate && (
-        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="create-title">
+        <BallotDialog titleId="create-title" onDismiss={() => setShowCreate(false)}>
           <form className="paper modal form-grid" onSubmit={createActivity}>
             <h2 id="create-title">发起一场聚会</h2>
             <label>聚会日期<input name="eventDate" type="date" defaultValue={todayForInput()} autoFocus required /></label>
@@ -142,7 +144,7 @@ export default function HomePage() {
             <label>补充说明<textarea name="description" placeholder="地点、预算或其他约定（可不填）" maxLength={500} /></label>
             <div className="toolbar"><button className="button primary" disabled={createBusy}>{createBusy ? "创建中…" : "创建选票"}</button><button type="button" className="button" onClick={() => setShowCreate(false)}>取消</button></div>
           </form>
-        </div>
+        </BallotDialog>
       )}
       {showAccount && user && (
         <AccountDialog
@@ -187,7 +189,7 @@ function AccountDialog({
     }
   }
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="account-title">
+    <BallotDialog titleId="account-title" onDismiss={onClose}>
       <form className="paper modal form-grid" onSubmit={submit}>
         <span className="eyebrow">Account desk · 账号管理</span>
         <h2 id="account-title">账号管理</h2>
@@ -200,7 +202,7 @@ function AccountDialog({
         {error && <p className="error" role="alert">{error}</p>}
         <div className="toolbar"><button className="button primary">保存账号设置</button><button type="button" className="button" onClick={onClose}>取消</button></div>
       </form>
-    </div>
+    </BallotDialog>
   );
 }
 

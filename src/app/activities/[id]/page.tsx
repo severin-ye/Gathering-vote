@@ -1,5 +1,7 @@
 "use client";
 
+import { BallotDialog } from "@/components/ballot-dialog";
+
 import { ArrowLeft, CalendarClock, Check, Crown, LineChart, Pencil, Plus, TicketCheck, Trash2, UserMinus, UsersRound } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -78,7 +80,7 @@ export default function ActivityPage() {
   }, [id, router]);
 
   useEffect(() => { void load(); }, [load]);
-  if (!data || !user) return <main className="shell"><div className="paper panel">正在铺开选票…</div></main>;
+  if (!data || !user) return <main className="shell"><div className="paper panel" role={error ? "alert" : "status"}>{error || "正在铺开选票…"}{error && <Link className="button" href="/">返回活动列表</Link>}</div></main>;
 
   const { activity, candidates } = data;
   const isManager = activity.managerUserId === user.id;
@@ -121,7 +123,7 @@ export default function ActivityPage() {
 
       <section className="paper hero fade-up">
         <div className="hero-copy">
-          <span className="eyebrow">Ranked gathering ballot · {formatEventDate(activity.eventDate)}</span>
+          <span className="eyebrow">聚会日期 · {formatEventDate(activity.eventDate)}</span>
           <h1>{activity.title}</h1>
           <p>{activity.description || "这场活动没有额外说明。"}</p>
           <div className="toolbar">
@@ -521,7 +523,7 @@ function UserNoteDialog({
     await onSave(String(form.get("note") ?? ""));
   }
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="user-note-title">
+    <BallotDialog titleId="user-note-title" onDismiss={onClose}>
       <form className="paper modal form-grid" onSubmit={submit}>
         <span className="eyebrow">Private note · 仅自己可见</span>
         <h2 id="user-note-title">备注“{participant.username}”</h2>
@@ -529,7 +531,7 @@ function UserNoteDialog({
         <small className="muted">显示格式：备注（{participant.username}）。留空保存会删除备注。</small>
         <div className="toolbar"><button className="button primary">保存备注</button><button type="button" className="button" onClick={onClose}>取消</button></div>
       </form>
-    </div>
+    </BallotDialog>
   );
 }
 
@@ -559,7 +561,7 @@ function DeleteActivityDialog({
     }
   }
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-activity-title">
+    <BallotDialog titleId="delete-activity-title" onDismiss={onClose}>
       <form className="paper modal form-grid" onSubmit={submit}>
         <span className="eyebrow">管理员操作 · 不可撤销</span>
         <h2 id="delete-activity-title">删除“{title}”</h2>
@@ -571,7 +573,7 @@ function DeleteActivityDialog({
           <button type="button" className="button" onClick={onClose}>取消</button>
         </div>
       </form>
-    </div>
+    </BallotDialog>
   );
 }
 
@@ -613,7 +615,7 @@ function DeadlineForm({ activity, onSave }: { activity: ActivityDetail["activity
         <button className="button primary">保存时间</button>
       </form>
       {!!warnings.length && (
-        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deadline-warning-title">
+        <BallotDialog titleId="deadline-warning-title" onDismiss={() => { setWarnings([]); setPending(null); }}>
           <div className="paper modal form-grid">
             <span className="eyebrow">时间安排提醒</span>
             <h2 id="deadline-warning-title">这个时间安排有点紧</h2>
@@ -634,7 +636,7 @@ function DeadlineForm({ activity, onSave }: { activity: ActivityDetail["activity
               <button type="button" className="button" onClick={() => { setWarnings([]); setPending(null); }}>再想想</button>
             </div>
           </div>
-        </div>
+        </BallotDialog>
       )}
     </>
   );

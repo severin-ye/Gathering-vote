@@ -49,9 +49,9 @@ export default function LoginPage() {
   return (
     <main className="auth-shell">
       <section className="paper auth-card fade-up">
-        <span className="eyebrow">Gathering ballot · 聚会选票</span>
-        <h1 style={{ fontSize: "clamp(2.7rem, 12vw, 4.8rem)", marginTop: 18 }}>今晚<br />投什么？</h1>
-        <p className="muted">别吵了，排个顺序。</p>
+        <span className="eyebrow">聚会选票</span>
+        <h1>{mode === "login" ? "今晚投什么？" : "创建聚会账号"}</h1>
+        <p className="muted">{mode === "login" ? "登录后，为你参加的聚会排序。" : "注册完成后，请用同一用户名登录。"}</p>
         <form className="form-grid" onSubmit={submit}>
           <label>
             <span><UserRound size={15} /> 用户名</span>

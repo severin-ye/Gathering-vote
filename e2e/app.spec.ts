@@ -12,6 +12,8 @@ test("登录页在手机宽度可完整操作且明确提示无密码风险", as
   await page.goto("/login");
   await expect(page.getByRole("heading", { name: /今晚/ })).toBeVisible();
   await expect(page.getByText(/无密码账号可以被任何知道你真名的人登录/)).toBeVisible();
+  // Next 的开发状态图标会在编译完成时切换，生产环境不显示。
+  await page.addStyleTag({ content: "nextjs-portal { visibility: hidden }" });
   await expect(page.locator("body")).toHaveScreenshot("login-mobile.png", { animations: "disabled" });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   expect(overflow).toBe(false);
@@ -172,6 +174,7 @@ test("参加后才能添加候选和排序，并区分已排序与未排序人�
 });
 
 test("时间建议只提示，管理员仍可确认保存", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-07-24T10:00:00Z"));
   let savedDeadlines: { nominationEndsAt: string; votingEndsAt: string } | null = null;
   await page.route("**/api/auth/me", (route) => route.fulfill({ json: { user } }));
   await page.route(`**/api/activities/${activityId}`, (route) => route.fulfill({
@@ -207,7 +210,14 @@ test("时间建议只提示，管理员仍可确认保存", async ({ page }) => 
   await expect(dialog).toHaveCount(0);
   expect(savedDeadlines).toBeNull();
 
-  await page.getByRole("button", { name: "保存时间" }).click();
+  const save = page.getByRole("button", { name: "保存时间" });
+  await save.click();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(save).toBeFocused();
+  expect(savedDeadlines).toBeNull();
+  await save.click();
   dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "确定保存" }).click();
   await expect.poll(() => savedDeadlines).not.toBeNull();

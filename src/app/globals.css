@@ -598,3 +598,74 @@ textarea { min-height: 90px; resize: vertical; }
 @media (max-height: 380px) {
   .ranking-save { position: static; }
 }
+
+/* A ballot has one reading order from the event date to the decision. */
+:root {
+  --muted: #505e53;
+  --stamp: #b73b29;
+  --shadow: 0 5px 18px rgb(74 50 26 / .08);
+  --gutter: clamp(16px, 3vw, 32px);
+}
+body { background: #e8ddc6; font: 1rem/1.55 system-ui, "Microsoft YaHei", sans-serif; }
+html { scroll-padding-block: 16px 96px; }
+.shell { width: min(1140px, 100% - 2 * var(--gutter)); padding: 20px 0 calc(48px + env(safe-area-inset-bottom)); }
+.topbar, .card-footer, .participant-roster-heading, .time-choice-group-heading { flex-wrap: wrap; gap: 10px; }
+.topbar { align-items: center; margin-bottom: 20px; }
+.brand-mark { width: 40px; height: 40px; }
+.paper { border-radius: 14px; }
+.paper::before { border-radius: inherit; }
+.hero { padding: var(--gutter); margin-block-end: 20px; }
+.hero-copy { max-width: 54rem; }
+.hero::after { bottom: -40%; font-size: min(33vw, 230px); }
+h1, h2, h3, .time-choice span, .participant-chip, .notice, .error, .candidate-copy, .brand, .badge, .tally-label { overflow-wrap:anywhere; }
+h1 { font-size: clamp(1.8rem, 4.2vw, 3rem); line-height: 1.2; margin-block: 8px 10px; }
+h2 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.35; }
+.eyebrow { letter-spacing: .06em; color: var(--stamp-dark); }
+.hero-copy p, .card p, .notice { max-width: 62ch; }
+.split { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }
+:is(.split, .grid, .hero-copy, .form-grid, .toolbar, .candidate, .time-choice-grid, .time-minute-row, .time-choice-groups, .time-poll, .time-curve) > * { min-width: 0; }
+.auth-shell { min-height: 100dvh; grid-template-columns: minmax(0, 1fr); padding: max(16px,env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)); }
+.auth-card { width: min(440px,100%); padding: clamp(20px,5vw,36px); transform: none; }
+.auth-card h1 { font-size: clamp(2rem, 7vw, 2.6rem); margin: 10px 0 6px; }
+.auth-card .notice { border-inline-start: 3px solid var(--stamp); background: #f5dfc8; padding: 10px 12px; line-height: 1.6; }
+.button, input, textarea, .time-hour-grid button, .participant-chip { border-radius: 9px; }
+.button.small { min-height: 40px; }
+.button:hover { transform: none; box-shadow: none; }
+.button:active { transform: translateY(1px); }
+:focus-visible { outline: 3px solid #215a96; outline-offset: 3px; }
+input, textarea { min-width: 0; max-width: 100%; font-size: 1rem; }
+.card { display:flex; flex-direction:column; min-height: 170px; }
+.card-footer { margin-top:auto; padding-top: 16px; }
+.card:hover { transform: none; outline:1px solid var(--green); }
+.rank-number, .score, .time-curve, .tally-score { font-variant-numeric: tabular-nums; }
+.modal-backdrop { margin: auto; width: min(32rem, 100% - 24px); padding: 0; background: none; border: none; color: var(--ink); max-width: none; max-height: calc(100dvh - 32px); overflow: visible; }
+.modal-backdrop:not([open]) { display: none; }
+.modal-backdrop::backdrop { background: rgb(23 35 28 / .55); }
+.modal { width:100%; max-height: calc(100dvh - 32px); padding: clamp(18px,4vw,28px); overscroll-behavior: contain; }
+body:has(dialog[open]) { overflow:hidden; }
+.modal .toolbar { justify-content:flex-end; }
+@media (max-width: 920px) {
+  .split { grid-template-columns:minmax(0, 1fr); }
+  .panel { padding: clamp(14px,3vw,22px); }
+  .time-curve { max-width: 100%; }
+}
+@media (max-width: 520px) {
+  .topbar .toolbar { gap: 6px; }
+  .hero, .panel { padding: 16px; }
+  .candidate { gap: 8px; }
+  .participant-chip { max-width:100%; flex-wrap:wrap; }
+  .time-choice-grid { grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr)); }
+  .time-hour-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .time-hour-grid button { min-height: 44px; }
+  .result-row { gap: 8px; }
+  .ranking-save { gap: 8px; }
+  .ranking-save .button { flex:1 1 auto; }
+  .time-kind-picker, .time-vote-actions { flex-wrap:wrap; }
+}
+@media (max-height: 480px) {
+  .auth-shell { place-items:start center; padding-block: 10px; }
+  .auth-card { width: min(620px, 100%); padding: 16px; }
+  .auth-card h1 { font-size: 1.7rem; }
+  .auth-card .form-grid { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }
